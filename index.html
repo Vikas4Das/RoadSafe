@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadSafe | Real-Time Hazard Detection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: rgba(44, 62, 80, 0.9);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--secondary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Hero Section with Animated Background */
+        .hero {
+            position: relative;
+            color: white;
+            padding: 199px 0;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .hero-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .hero-background img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #7f8c8d;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* Dashboard Section */
+        .dashboard {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .dashboard-content h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .dashboard-content p {
+            margin-bottom: 30px;
+            color: #7f8c8d;
+        }
+        
+        .dashboard-visual {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .map-container {
+            flex: 1;
+            background: #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hazard-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .hazard-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .hazard-item:hover {
+            background: #f8f9fa;
+        }
+        
+        .hazard-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .hazard-pothole {
+            background-color: var(--warning);
+        }
+        
+        .hazard-obstacle {
+            background-color: var(--danger);
+        }
+        
+        .hazard-construction {
+            background-color: var(--secondary);
+        }
+        
+        .hazard-accident {
+            background-color: var(--accent);
+        }
+        
+        /* Alert System */
+        .alert-system {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .alert-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .alert-visual {
+            background: var(--primary);
+            border-radius: 10px;
+            padding: 30px;
+            color: white;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .alert-content h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .alert-content p {
+            margin-bottom: 30px;
+            color: #7f8c8d;
+        }
+        
+        .alert-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            border-left: 4px solid var(--secondary);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .alert-card:hover {
+            transform: translateX(5px);
+        }
+        
+        .alert-card.critical {
+            border-left-color: var(--danger);
+        }
+        
+        .alert-card-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .alert-card h3 {
+            font-size: 1.2rem;
+        }
+        
+        .alert-time {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            position: relative;
+        }
+        
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--secondary);
+            z-index: 1;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+        
+        .step h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, #1a2530 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+        
+        .modal-header {
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            color: var(--primary);
+        }
+        
+        .modal-body {
+            margin-bottom: 20px;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--secondary);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background 0.3s;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .dashboard-container, .alert-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .steps {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .steps::before {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-road"></i>
+                    <span>RoadSafe</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="#alerts">Alerts</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <a href="#login" class="btn btn-outline">Login</a>
+                    <a href="#signup" class="btn btn-primary">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Animated Background -->
+    <section class="hero">
+        <div class="hero-background">
+            <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExbjl3MGVlaXkyOG9zdWlpNTU2d20wb25hY2MxeTVwd2s4aGlkaWhsbiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/39okdcNWv93iqfkMMJ/giphy.gif" alt="Road Safety Animation">
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Real-Time Road Hazard Detection & Alerts</h1>
+                <p>Leveraging AI and IoT to detect road hazards in real-time and alert drivers, authorities, and navigation systems to prevent accidents and improve road safety.</p>
+                <div class="hero-buttons">
+                    <a href="#dashboard" class="btn btn-primary">View Live Dashboard</a>
+                    <a href="#how-it-works" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Key Features</h2>
+                <p>Our comprehensive solution combines cutting-edge technology with user-friendly interfaces</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>AI-Powered Detection</h3>
+                    <p>Advanced computer vision algorithms identify potholes, obstacles, and other road hazards in real-time.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Instant Alerts</h3>
+                    <p>Immediate notifications to drivers, authorities, and navigation apps when hazards are detected.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Live Hazard Map</h3>
+                    <p>Interactive map showing real-time hazard locations, severity, and recommended alternative routes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Analytics Dashboard</h3>
+                    <p>Comprehensive data analysis to identify hazard patterns and prioritize road maintenance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard" id="dashboard">
+        <div class="container">
+            <div class="dashboard-container">
+                <div class="dashboard-content">
+                    <h2>Live Hazard Dashboard</h2>
+                    <p>Monitor road conditions in real-time with our interactive dashboard. Get instant updates on newly detected hazards and view historical data to identify problem areas.</p>
+                    <a href="#full-dashboard" class="btn btn-primary">Access Full Dashboard</a>
+                </div>
+                <div class="dashboard-visual">
+                    <div class="map-container" id="hazardMap">
+                        <!-- Map visualization would go here -->
+                        <div style="width: 100%; height: 100%; background: #a4b0be; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                            Live Hazard Map Visualization
+                            <div style="position: absolute; top: 20px; left: 20px; background: var(--warning); color: white; padding: 5px 10px; border-radius: 4px;">
+                                <i class="fas fa-road"></i> 3 Potholes
+                            </div>
+                            <div style="position: absolute; top: 60px; right: 20px; background: var(--danger); color: white; padding: 5px 10px; border-radius: 4px;">
+                                <i class="fas fa-exclamation-triangle"></i> 2 Obstacles
+                            </div>
+                            <div style="position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); background: var(--secondary); color: white; padding: 5px 10px; border-radius: 4px;">
+                                <i class="fas fa-hard-hat"></i> 1 Construction
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hazard-list">
+                        <div class="hazard-item" data-hazard="pothole">
+                            <div class="hazard-icon hazard-pothole">
+                                <i class="fas fa-road"></i>
+                            </div>
+                            <div>
+                                <h4>Pothole Detected</h4>
+                                <p>Main St & 5th Ave • 5 min ago</p>
+                            </div>
+                        </div>
+                        <div class="hazard-item" data-hazard="obstacle">
+                            <div class="hazard-icon hazard-obstacle">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div>
+                                <h4>Road Obstruction</h4>
+                                <p>Highway 101, Northbound • 12 min ago</p>
+                            </div>
+                        </div>
+                        <div class="hazard-item" data-hazard="construction">
+                            <div class="hazard-icon hazard-construction">
+                                <i class="fas fa-hard-hat"></i>
+                            </div>
+                            <div>
+                                <h4>Construction Zone</h4>
+                                <p>Elm Street • 25 min ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alert System -->
+    <section class="alert-system" id="alerts">
+        <div class="container">
+            <div class="alert-container">
+                <div class="alert-visual">
+                    <h2 style="color: white; margin-bottom: 20px;">Real-Time Alert System</h2>
+                    <p style="margin-bottom: 30px; opacity: 0.9;">Our system immediately notifies relevant parties when hazards are detected, enabling quick response and prevention of accidents.</p>
+                    <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px;">
+                        <h3 style="margin-bottom: 10px;">Alert Channels</h3>
+                        <ul style="list-style: none;">
+                            <li style="margin-bottom: 10px; display: flex; align-items: center;">
+                                <i class="fas fa-mobile-alt" style="margin-right: 10px;"></i> Mobile App Notifications
+                            </li>
+                            <li style="margin-bottom: 10px; display: flex; align-items: center;">
+                                <i class="fas fa-car" style="margin-right: 10px;"></i> In-Vehicle Alerts
+                            </li>
+                            <li style="margin-bottom: 10px; display: flex; align-items: center;">
+                                <i class="fas fa-map" style="margin-right: 10px;"></i> Navigation App Integration
+                            </li>
+                            <li style="display: flex; align-items: center;">
+                                <i class="fas fa-broadcast-tower" style="margin-right: 10px;"></i> Authority Dashboards
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="alert-content">
+                    <h2>Recent Alerts</h2>
+                    <p>Stay informed with our real-time alert system that notifies you of road hazards as they're detected.</p>
+                    <div class="alert-card critical" data-alert="critical">
+                        <div class="alert-card-header">
+                            <h3>Major Pothole Detected</h3>
+                            <span class="alert-time">2 min ago</span>
+                        </div>
+                        <p>Large pothole detected on Oak Avenue near City Park. Multiple vehicles reported damage.</p>
+                    </div>
+                    <div class="alert-card" data-alert="construction">
+                        <div class="alert-card-header">
+                            <h3>Road Construction Started</h3>
+                            <span class="alert-time">15 min ago</span>
+                        </div>
+                        <p>Construction work began on Maple Street. Expect delays and consider alternative routes.</p>
+                    </div>
+                    <div class="alert-card" data-alert="debris">
+                        <div class="alert-card-header">
+                            <h3>Debris on Roadway</h3>
+                            <span class="alert-time">28 min ago</span>
+                        </div>
+                        <p>Large tree branch detected on Highway 5 Southbound. Approach with caution.</p>
+                    </div>
+                    <a href="#all-alerts" class="btn btn-primary">View All Alerts</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>How It Works</h2>
+                <p>Our system utilizes a multi-step process to detect hazards and deliver alerts in real-time</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Data Collection</h3>
+                    <p>Road condition data is collected from vehicle sensors, traffic cameras, and IoT devices.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>AI Analysis</h3>
+                    <p>Our AI algorithms analyze the data to identify potential hazards and assess their severity.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Alert Generation</h3>
+                    <p>Instant alerts are generated and categorized based on hazard type and urgency.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Notification Delivery</h3>
+                    <p>Alerts are delivered to drivers, authorities, and navigation systems in real-time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Make Roads Safer?</h2>
+            <p>Join our platform today to receive real-time road hazard alerts or integrate our API into your navigation system.</p>
+            <div class="hero-buttons">
+                <a href="#signup" class="btn btn-primary">Get Started Now</a>
+                <a href="#contact" class="btn btn-outline">Contact Sales</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>RoadSafe</h3>
+                    <p>Making roads safer through AI-powered hazard detection and real-time alerts.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Product</h3>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#api">API Documentation</a></li>
+                        <li><a href="#integrations">Integrations</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#documentation">Documentation</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#case-studies">Case Studies</a></li>
+                        <li><a href="#support">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#partners">Partners</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 RoadSafe. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2>Login to RoadSafe</h2>
+            </div>
+            <div class="modal-body">
+                <p>Enter your credentials to access the RoadSafe dashboard and alert system.</p>
+                <form id="login-form" style="margin-top: 20px;">
+                    <div style="margin-bottom: 15px;">
+                        <label for="email" style="display: block; margin-bottom: 5px;">Email</label>
+                        <input type="email" id="email" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label for="password" style="display: block; margin-bottom: 5px;">Password</label>
+                        <input type="password" id="password" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancel-login">Cancel</button>
+                <button class="btn btn-primary" id="submit-login">Login</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="signup-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2>Sign Up for RoadSafe</h2>
+            </div>
+            <div class="modal-body">
+                <p>Create an account to start receiving real-time road hazard alerts.</p>
+                <form id="signup-form" style="margin-top: 20px;">
+                    <div style="margin-bottom: 15px;">
+                        <label for="name" style="display: block; margin-bottom: 5px;">Full Name</label>
+                        <input type="text" id="name" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label for="signup-email" style="display: block; margin-bottom: 5px;">Email</label>
+                        <input type="email" id="signup-email" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label for="signup-password" style="display: block; margin-bottom: 5px;">Password</label>
+                        <input type="password" id="signup-password" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancel-signup">Cancel</button>
+                <button class="btn btn-primary" id="submit-signup">Sign Up</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="hazard-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2 id="hazard-title">Hazard Details</h2>
+            </div>
+            <div class="modal-body">
+                <div id="hazard-details">
+                    <!-- Hazard details will be populated here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="close-hazard">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simulate real-time updates for the demo
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update hazard list with new items periodically
+            setInterval(updateHazards, 10000);
+            
+            // Update alert list with new items periodically
+            setInterval(updateAlerts, 15000);
+            
+            // Make all buttons interactive
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') && this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href').substring(1);
+                        
+                        if (targetId === 'login') {
+                            document.getElementById('login-modal').style.display = 'flex';
+                        } else if (targetId === 'signup') {
+                            document.getElementById('signup-modal').style.display = 'flex';
+                        } else if (targetId === 'full-dashboard') {
+                            alert('Full dashboard would open in a real implementation');
+                        } else if (targetId === 'all-alerts') {
+                            alert('All alerts page would open in a real implementation');
+                        } else if (targetId === 'contact') {
+                            alert('Contact form would open in a real implementation');
+                        } else {
+                            // For other links, scroll to section
+                            const targetElement = document.getElementById(targetId);
+                            if (targetElement) {
+                                window.scrollTo({
+                                    top: targetElement.offsetTop - 80,
+                                    behavior: 'smooth'
+                                });
+                            }
+                        }
+                    }
+                });
+            });
+            
+            // Navigation smooth scrolling
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Footer link handling
+            document.querySelectorAll('.footer-column a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href').substring(1);
+                        
+                        if (targetId === 'pricing' || targetId === 'api' || targetId === 'integrations' || 
+                            targetId === 'documentation' || targetId === 'blog' || targetId === 'case-studies' || 
+                            targetId === 'support' || targetId === 'about' || targetId === 'careers' || 
+                            targetId === 'partners') {
+                            alert(`The ${targetId.replace('-', ' ')} page would open in a real implementation`);
+                        } else {
+                            // For other links, scroll to section
+                            const targetElement = document.getElementById(targetId);
+                            if (targetElement) {
+                                window.scrollTo({
+                                    top: targetElement.offsetTop - 80,
+                                    behavior: 'smooth'
+                                });
+                            }
+                        }
+                    }
+                });
+            });
+            
+            // Hazard item click handling
+            document.querySelectorAll('.hazard-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const hazardType = this.getAttribute('data-hazard');
+                    showHazardDetails(hazardType);
+                });
+            });
+            
+            // Alert card click handling
+            document.querySelectorAll('.alert-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const alertType = this.getAttribute('data-alert');
+                    showAlertDetails(alertType);
+                });
+            });
+            
+            // Modal close functionality
+            document.querySelectorAll('.close-modal, .btn-outline').forEach(closeBtn => {
+                closeBtn.addEventListener('click', function() {
+                    document.querySelectorAll('.modal').forEach(modal => {
+                        modal.style.display = 'none';
+                    });
+                });
+            });
+            
+            // Login form submission
+            document.getElementById('submit-login').addEventListener('click', function() {
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                
+                if (email && password) {
+                    alert(`Login successful! Welcome back, ${email}`);
+                    document.getElementById('login-modal').style.display = 'none';
+                    document.getElementById('login-form').reset();
+                } else {
+                    alert('Please enter both email and password');
+                }
+            });
+            
+            // Signup form submission
+            document.getElementById('submit-signup').addEventListener('click', function() {
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('signup-email').value;
+                const password = document.getElementById('signup-password').value;
+                
+                if (name && email && password) {
+                    alert(`Account created successfully! Welcome to RoadSafe, ${name}`);
+                    document.getElementById('signup-modal').style.display = 'none';
+                    document.getElementById('signup-form').reset();
+                } else {
+                    alert('Please fill in all fields');
+                }
+            });
+            
+            // Close hazard modal
+            document.getElementById('close-hazard').addEventListener('click', function() {
+                document.getElementById('hazard-modal').style.display = 'none';
+            });
+        });
+        
+        function updateHazards() {
+            const hazardTypes = ['pothole', 'obstacle', 'construction', 'accident'];
+            const hazardNames = {
+                'pothole': 'Pothole Detected',
+                'obstacle': 'Road Obstruction',
+                'construction': 'Construction Zone',
+                'accident': 'Accident Reported'
+            };
+            
+            const locations = [
+                'Main St & 3rd Ave',
+                'Highway 405, Southbound',
+                'River Road',
+                'Park Avenue',
+                'Broadway'
+            ];
+            
+            const randomType = hazardTypes[Math.floor(Math.random() * hazardTypes.length)];
+            const randomLocation = locations[Math.floor(Math.random() * locations.length)];
+            
+            const hazardList = document.querySelector('.hazard-list');
+            const newHazard = document.createElement('div');
+            newHazard.className = 'hazard-item';
+            newHazard.setAttribute('data-hazard', randomType);
+            
+            const hazardIconClass = `hazard-${randomType}`;
+            const hazardIcon = randomType === 'pothole' ? 'fa-road' : 
+                              randomType === 'obstacle' ? 'fa-exclamation-triangle' :
+                              randomType === 'construction' ? 'fa-hard-hat' : 'fa-car-crash';
+            
+            newHazard.innerHTML = `
+                <div class="hazard-icon ${hazardIconClass}">
+                    <i class="fas ${hazardIcon}"></i>
+                </div>
+                <div>
+                    <h4>${hazardNames[randomType]}</h4>
+                    <p>${randomLocation} • Just now</p>
+                </div>
+            `;
+            
+            // Add click event to new hazard
+            newHazard.addEventListener('click', function() {
+                showHazardDetails(randomType);
+            });
+            
+            // Add new hazard at the top and remove the last one if there are more than 3
+            hazardList.insertBefore(newHazard, hazardList.firstChild);
+            if (hazardList.children.length > 3) {
+                hazardList.removeChild(hazardList.lastChild);
+            }
+        }
+        
+        function updateAlerts() {
+            const alertTypes = [
+                { type: 'critical', title: 'Major Road Damage', description: 'Significant road surface damage detected on Central Expressway. Multiple lanes affected.' },
+                { type: 'normal', title: 'Weather Hazard', description: 'Heavy rain causing flooding on low-lying roads. Exercise caution.' },
+                { type: 'normal', title: 'Traffic Incident', description: 'Multi-vehicle collision reported on I-95 Northbound. Expect major delays.' }
+            ];
+            
+            const randomAlert = alertTypes[Math.floor(Math.random() * alertTypes.length)];
+            
+            const alertContent = document.querySelector('.alert-content');
+            const alertCards = alertContent.querySelectorAll('.alert-card');
+            const newAlert = document.createElement('div');
+            newAlert.className = `alert-card ${randomAlert.type === 'critical' ? 'critical' : ''}`;
+            newAlert.setAttribute('data-alert', randomAlert.type);
+            
+            newAlert.innerHTML = `
+                <div class="alert-card-header">
+                    <h3>${randomAlert.title}</h3>
+                    <span class="alert-time">Just now</span>
+                </div>
+                <p>${randomAlert.description}</p>
+            `;
+            
+            // Add click event to new alert
+            newAlert.addEventListener('click', function() {
+                showAlertDetails(randomAlert.type);
+            });
+            
+            // Add new alert at the top and remove the last one if there are more than 3
+            alertContent.insertBefore(newAlert, alertCards[0]);
+            if (alertContent.querySelectorAll('.alert-card').length > 3) {
+                alertContent.removeChild(alertContent.querySelector('.alert-card:last-child'));
+            }
+        }
+        
+        function showHazardDetails(type) {
+            const hazardDetails = {
+                'pothole': {
+                    title: 'Pothole Detected',
+                    severity: 'Medium',
+                    location: 'Main St & 5th Ave',
+                    description: 'A medium-sized pothole has been detected. Approximately 6 inches deep and 12 inches in diameter.',
+                    action: 'Drivers should approach with caution. Reported to city maintenance department.'
+                },
+                'obstacle': {
+                    title: 'Road Obstruction',
+                    severity: 'High',
+                    location: 'Highway 101, Northbound',
+                    description: 'Large debris detected in the right lane. Possibly from a recent vehicle accident.',
+                    action: 'Right lane closed. Traffic being redirected. Cleanup crew dispatched.'
+                },
+                'construction': {
+                    title: 'Construction Zone',
+                    severity: 'Medium',
+                    location: 'Elm Street',
+                    description: 'Road construction in progress. Lane closures expected for the next 3 days.',
+                    action: 'Reduce speed. Follow detour signs. Expect delays during peak hours.'
+                },
+                'accident': {
+                    title: 'Accident Reported',
+                    severity: 'High',
+                    location: 'I-95 Southbound, Exit 42',
+                    description: 'Two-vehicle collision reported. Minor injuries, no road blockage.',
+                    action: 'Emergency services dispatched. Drive carefully around the area.'
+                }
+            };
+            
+            const details = hazardDetails[type];
+            document.getElementById('hazard-title').textContent = details.title;
+            document.getElementById('hazard-details').innerHTML = `
+                <p><strong>Severity:</strong> <span style="color: ${details.severity === 'High' ? 'var(--danger)' : 'var(--warning)'}">${details.severity}</span></p>
+                <p><strong>Location:</strong> ${details.location}</p>
+                <p><strong>Description:</strong> ${details.description}</p>
+                <p><strong>Recommended Action:</strong> ${details.action}</p>
+            `;
+            
+            document.getElementById('hazard-modal').style.display = 'flex';
+        }
+        
+        function showAlertDetails(type) {
+            const alertDetails = {
+                'critical': {
+                    title: 'Critical Alert: Major Road Damage',
+                    type: 'Critical',
+                    time: '2 minutes ago',
+                    description: 'Large pothole detected on Oak Avenue near City Park. Multiple vehicles reported damage.',
+                    impact: 'High - Multiple lanes affected',
+                    response: 'Maintenance crew dispatched. Temporary road closure in effect.'
+                },
+                'construction': {
+                    title: 'Construction Alert',
+                    type: 'Medium',
+                    time: '15 minutes ago',
+                    description: 'Construction work began on Maple Street. Expect delays and consider alternative routes.',
+                    impact: 'Medium - Single lane closure',
+                    response: 'Detour signs installed. Expected completion in 3 days.'
+                },
+                'debris': {
+                    title: 'Road Hazard Alert',
+                    type: 'Medium',
+                    time: '28 minutes ago',
+                    description: 'Large tree branch detected on Highway 5 Southbound. Approach with caution.',
+                    impact: 'Medium - Right lane blocked',
+                    response: 'Cleanup crew en route. Use left lanes when passing.'
+                }
+            };
+            
+            const details = alertDetails[type] || alertDetails['critical'];
+            document.getElementById('hazard-title').textContent = details.title;
+            document.getElementById('hazard-details').innerHTML = `
+                <p><strong>Alert Type:</strong> ${details.type}</p>
+                <p><strong>Time:</strong> ${details.time}</p>
+                <p><strong>Description:</strong> ${details.description}</p>
+                <p><strong>Impact:</strong> ${details.impact}</p>
+                <p><strong>Response:</strong> ${details.response}</p>
+            `;
+            
+            document.getElementById('hazard-modal').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
